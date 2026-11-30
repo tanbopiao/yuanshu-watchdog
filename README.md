@@ -1,2 +1,19 @@
 # yuanshu-watchdog
-元枢网站外部看门犬：每5分钟拨测，故障自动开工单，恢复自动关闭
+
+元枢网站（https://yuanshu.huodouai.com/）的外部看门犬：跑在 GitHub Actions 上，与服务器、其他监控体系完全独立，作为兜底监控层。
+
+## 用法
+
+- 每 5 分钟自动拨测一次网站；连续两次失败（间隔 60 秒）自动开一张 `outage` 工单，仓库通知会推送到邮箱/App。
+- 网站恢复后自动在工单留言并关闭。
+- 手动自检：Actions → watchdog → Run workflow，填一个必失败的 URL（如 `https://selftest.invalid`）可走一遍报警链路。
+
+## 如实边界
+
+- GitHub 定时任务不保证精确到点，高峰期可能延迟十几分钟，作为兜底层可接受。
+- 只测「对外 HTTP 是否可达」，不判断具体哪个服务出问题。
+- 依赖 GitHub 自身可用性；若 GitHub 与目标站点同时故障，本看门犬失效（概率极低）。
+
+## 致谢
+
+灵感与判定口径参考了 check-host.net 多节点拨测与 Healthchecks.io 死人开关的思路；由灵光（Lingguang）代建，2026-11-30 元枢服务器假死事件后设立。
