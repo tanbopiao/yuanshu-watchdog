@@ -1,0 +1,55 @@
+name: watchdog
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_url:
+        description: "自检用：填一个必失败 URL 走一遍报警链路"
+        required: false
+        default: ""
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe & alert
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TEST_URL: ${{ github.event.inputs.test_url }}
+        run: |
+          URL="${TEST_URL:-https://yuanshu.huodouai.com/}"
+          check() { curl -s -o /dev/null -m 20 -w "%{http_code}" "$URL" 2>/dev/null; }
+          CODE=$(check); [ -z "$CODE" ] && CODE=000
+          OPEN=$(gh issue list -R "$REPO" -l outage -s open --json number -q 'length' 2>/dev/null); [ -z "$OPEN" ] && OPEN=0
+          NOW=$(date -u +'%Y-%m-%d %H:%M UTC')
+          if [ "$CODE" = "000" ]; then
+            if [ "$OPEN" = "0" ]; then
+              echo "探测失败，60 秒后复核..."
+              sleep 60
+              CODE2=$(check); [ -z "$CODE2" ] && CODE2=000
+              if [ "$CODE2" = "000" ]; then
+                gh issue create -R "$REPO" -l outage \
+                  -t "🚨 网站不可达 $NOW" \
+                  -b "连续两次探测失败（间隔 60 秒），目标：$URL 。请检查服务器（内存/磁盘/服务状态）。本工单会在恢复后自动关闭。"
+                echo "已开工单"
+              else
+                echo "复核通过（HTTP $CODE2），未开工单"
+              fi
+            else
+              echo "持续不可达，工单已存在，不重复开"
+            fi
+          else
+            echo "正常（HTTP $CODE）"
+            if [ "$OPEN" != "0" ]; then
+              NUM=$(gh issue list -R "$REPO" -l outage -s open --json number -q '.[0].number')
+              gh issue close -R "$REPO" "$NUM" -c "✅ 已恢复（HTTP $CODE，$NOW）"
+              echo "已关闭工单 #$NUM"
+            fi
+          fi
