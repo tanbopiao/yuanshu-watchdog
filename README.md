@@ -17,3 +17,7 @@
 ## 致谢
 
 灵感与判定口径参考了 check-host.net 多节点拨测与 Healthchecks.io 死人开关的思路；由灵光（Lingguang）代建，2026-11-30 元枢服务器假死事件后设立。
+
+## Skill 封装
+
+仓库根目录带 `SKILL.md`（Agent Skills 格式）：name/description 前言＋用法与输出说明，可直接挂入支持技能的智能体。
