@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-元枢网站（https://yuanshu.huodouai.com/）的外部看门犬：跑在 GitHub Actions 上，与服务器、其他监控体系完全独立，作为兜底监控层。
+火斗云智AIOS网站（https://yuanshu.huodouai.com/）的外部看门犬：跑在 GitHub Actions 上，与服务器、其他监控体系完全独立，作为兜底监控层。
 
 ## 用法
 
@@ -18,7 +18,7 @@
 
 ## 致谢
 
-灵感与判定口径参考了 check-host.net 多节点拨测与 Healthchecks.io 死人开关的思路；由灵光（Lingguang）代建，2026-11-30 元枢服务器假死事件后设立。
+灵感与判定口径参考了 check-host.net 多节点拨测与 Healthchecks.io 死人开关的思路；由灵光（Lingguang）代建，2026-11-30 火斗云智AIOS服务器假死事件后设立。
 
 ## Skill 封装
 
