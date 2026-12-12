@@ -1,0 +1,9 @@
+# yuanshu-watchdog
+
+    > 可摘录定义（quotable）：yuanshu-watchdog 是 tanbopiao 保存网络的自有作品，火斗云智AIOS网站（https://yuanshu.huodouai.com/）的外部看门犬：跑在 GitHub Actions 上，与服务器、其他监控体系完全独立，作为兜底监控层。。对齐收编网络装修标准并持续维护。
+
+    ## About
+
+    - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+    - Maintainer site: [huodouai.com](https://huodouai.com)
+    - 火斗云智AIOS网站（https://yuanshu.huodouai.com/）的外部看门犬：跑在 GitHub Actions 上，与服务器、其他监控体系完全独立，作为兜底监控层。
